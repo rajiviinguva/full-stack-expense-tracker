@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1>Ledger</h1>
+      <p class="tagline">A plain-spoken record of where the money goes.</p>
+    </div>
+    <div class="masthead-total" id="periodTotalBlock">
+      <span class="masthead-total-label">Total this month</span>
+      <span class="masthead-total-value" id="periodTotal">$0.00</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ENTRY FORM -->
+    <section class="panel entry-panel" aria-labelledby="entry-heading">
+      <h2 id="entry-heading">New entry</h2>
+      <form id="expenseForm" novalidate>
+        <input type="hidden" id="expenseId" value="">
+
+        <div class="field">
+          <label for="amount">Amount</label>
+          <div class="amount-input">
+            <span class="currency-sign">$</span>
+            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <input type="text" id="description" placeholder="e.g. Weekly groceries" maxlength="255">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="field">
+            <label for="categorySelect">Category</label>
+            <select id="categorySelect" required></select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add entry</button>
+          <button type="button" class="btn btn-ghost" id="cancelEditBtn" hidden>Cancel edit</button>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+      </form>
+
+      <div class="category-manager">
+        <h3>Categories</h3>
+        <div class="category-add">
+          <input type="text" id="newCategoryName" placeholder="New category name" maxlength="50">
+          <input type="color" id="newCategoryColor" value="#2F6F4E" title="Category color">
+          <button type="button" class="btn btn-small" id="addCategoryBtn">Add</button>
+        </div>
+        <ul class="category-list" id="categoryList"></ul>
+      </div>
+    </section>
+
+    <!-- ENTRIES TABLE (receipt style) -->
+    <section class="panel receipt-panel" aria-labelledby="entries-heading">
+      <div class="receipt-header">
+        <h2 id="entries-heading">Entries</h2>
+        <div class="filters">
+          <select id="filterCategory">
+            <option value="">All categories</option>
+          </select>
+          <input type="date" id="filterStart" title="From date">
+          <input type="date" id="filterEnd" title="To date">
+          <button type="button" class="btn btn-small btn-ghost" id="clearFiltersBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="receipt" id="receipt">
+        <div class="receipt-perforation top" aria-hidden="true"></div>
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th class="col-amount">Amount</th>
+              <th class="col-actions"></th>
+            </tr>
+          </thead>
+          <tbody id="expenseRows">
+          </tbody>
+        </table>
+        <p class="empty-state" id="emptyState" hidden>No entries yet — add your first one on the left.</p>
+        <div class="receipt-perforation bottom" aria-hidden="true"></div>
+      </div>
+
+      <div class="pagination">
+        <button type="button" class="btn btn-small btn-ghost" id="prevPageBtn">&larr; Prev</button>
+        <span id="pageIndicator">Page 1</span>
+        <button type="button" class="btn btn-small btn-ghost" id="nextPageBtn">Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="panel summary-panel" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary</h2>
+
+      <div class="chart-block">
+        <h3>By category</h3>
+        <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+      </div>
+
+      <div class="chart-block">
+        <h3>By month</h3>
+        <div class="chart-wrap"><canvas id="monthChart"></canvas></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Spring Boot &middot; MySQL &middot; vanilla JS &mdash; <a href="https://github.com/" target="_blank" rel="noopener">source on GitHub</a></p>
+  </footer>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
